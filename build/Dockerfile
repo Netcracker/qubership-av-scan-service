@@ -1,11 +1,11 @@
-FROM golang:1.27.3-alpine3.24 AS builder
+FROM golang:1.27.5-alpine3.25 AS builder
 
 WORKDIR /go/src/av-scan-service
 COPY go.mod go.sum main.go ./
 COPY pkg ./pkg/
 RUN go build -o av-scan-service . 
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk update && apk upgrade
 
